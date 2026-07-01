@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ はしろ日記 ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="starfield"></div>
+<div id="burst-container"></div>
+
+<header class="hero">
+  <div class="hero-deco">✦</div>
+  <h1 class="hero-title">はしろ日記</h1>
+  <p class="hero-sub">今日も走った、えらい！⭐</p>
+  <div class="streak-hero">
+    <div class="streak-bubble">
+      <span class="streak-num" id="streakNum">0</span>
+      <span class="streak-label">日連続✨</span>
+    </div>
+    <div class="streak-bubble">
+      <span class="streak-num" id="totalNum">0</span>
+      <span class="streak-label">日達成🌟</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="card record-card">
+    <h2 class="card-title">今日のランを記録 🏃‍♀️</h2>
+    <div id="alreadyToday" class="already-msg" style="display:none">
+      <span>✅ 今日はもう記録済み！えらすぎ！</span>
+      <button class="btn-edit" id="editBtn">修正する</button>
+    </div>
+    <form id="entryForm">
+      <div class="field-row">
+        <label for="distInput">距離</label>
+        <div class="input-unit-wrap">
+          <input type="number" id="distInput" step="0.1" min="0" placeholder="0.0" inputmode="decimal">
+          <span class="unit-label">km</span>
+        </div>
+      </div>
+      <div class="field-row">
+        <label for="timeInput">時間</label>
+        <div class="input-unit-wrap">
+          <input type="number" id="timeInput" step="1" min="0" placeholder="0" inputmode="numeric">
+          <span class="unit-label">分</span>
+        </div>
+      </div>
+      <div class="field-row">
+        <label>天気</label>
+        <div class="weather-row">
+          <label class="weather-opt"><input type="radio" name="weather" value="☀️" checked><span>☀️</span></label>
+          <label class="weather-opt"><input type="radio" name="weather" value="⛅"><span>⛅</span></label>
+          <label class="weather-opt"><input type="radio" name="weather" value="🌧️"><span>🌧️</span></label>
+          <label class="weather-opt"><input type="radio" name="weather" value="❄️"><span>❄️</span></label>
+        </div>
+      </div>
+      <div class="field-row">
+        <label for="commentInput">ひとこと</label>
+        <textarea id="commentInput" rows="2" placeholder="今日の気持ち、コースのこと、なんでも！"></textarea>
+      </div>
+      <button type="submit" class="btn-primary" id="submitBtn">⭐ 記録する ⭐</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">カレンダー 📅</h2>
+    <div class="cal-nav">
+      <button class="cal-arrow" id="calPrev">‹</button>
+      <span class="cal-month" id="calMonth"></span>
+      <button class="cal-arrow" id="calNext">›</button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend">⭐ = 走った日</div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">走った記録 📜</h2>
+    <ul class="log-list" id="logList">
+      <li class="log-empty">まだ記録がないよ〜！<br>最初の一歩を記録しよう✨</li>
+    </ul>
+    <button class="btn-reset" id="resetBtn">全部消す</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>走るたびに、星が増えていく 🌟</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
